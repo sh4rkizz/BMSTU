@@ -1,0 +1,26 @@
+{% if chats %}
+  <table>
+    <thead>
+      <th>Chat.Id</th>
+      <th>Chat.Title</th>
+      <th>Chat.Author</th>
+      <th>Chat.Users</th>
+    </thead>
+
+    <tbody>
+      {% for chat in chats %}
+        <tr>
+          <td>{{ chat.id }}</td>
+          <td>{{ chat.title }}</td>
+          <td>
+            {% for member in chat.chatmember_set.all %}
+              {{member.user.username }}
+            {% endfor %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  Чатов у пользователя нет
+{% endif %}

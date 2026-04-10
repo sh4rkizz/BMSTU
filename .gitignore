@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.log
+venv/
+env/
+.env
+.venv
+.python-version
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Django
+*.sqlite3
+db.sqlite3
+media/
+/static/
+staticfiles/
+static_root/
+media/
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+.vscode/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Project specific
+public/static/vendor/
+.env
+*.bak
+
+# Archives
+*.zip
+*.tar.gz
+*.rar

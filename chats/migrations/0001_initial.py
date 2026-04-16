@@ -38,4 +38,8 @@ class Migration(migrations.Migration):
                 'unique_together': {('chat', 'user')},
             },
         ),
+        # migrations.RunSQL(
+        #     sql="update...",
+        #     reverse_sql="update..."
+        # )
     ]

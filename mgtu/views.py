@@ -7,6 +7,13 @@ from django.db.utils import IntegrityError
 
 from chats.models import ChatMember, Chat
 
+# utils.py
+def str_to_int(uid, default=None):
+    try:
+        return int(uid)
+    except ValueError:
+        return default
+
 
 class ListChatsView(LoginRequiredMixin, TemplateView):
     template_name = "chats/list_chats.html"
@@ -27,6 +34,8 @@ class ListChatsView(LoginRequiredMixin, TemplateView):
         # select c.id, c.title, c.is_active from chats_chat c ...
         # creator_ids: list = [chat.author_id for chat in chats]
         # select u.id, u.username from auth_user where id in (creator_ids)
+
+        uid = str_to_int(request.POST.get('uid'), default=0)
 
         context = super().get_context_data(**kwargs)
         available_chats = Chat.objects \
@@ -58,6 +67,5 @@ class DeactivateChatView(View):
             return JsonResponse({}, status=401)
 
         available_chat = Chat.objects.available_for_user(self.request.user.pk).filter(id=chat_id).first()
-
         available_chat.set_not_active() # <- инкапсулированный SQL-запрос на insert
         return JsonResponse({"detail": "Chat deactivated successfully", "chat_id": available_chat.pk}, status=200)

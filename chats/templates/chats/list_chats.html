@@ -15,6 +15,9 @@
           <td>
             {% for member in chat.chatmember_set.all %}
               {{member.user.username }}
+
+              {{ user }}
+              {% comment %} str(user) {% endcomment %}
             {% endfor %}
           </td>
         </tr>

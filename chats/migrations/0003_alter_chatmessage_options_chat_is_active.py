@@ -17,6 +17,12 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='chat',
             name='is_active',
-            field=models.BooleanField(default=True, verbose_name='Активно?'),
+            field=models.BooleanField(default=True, null=True, verbose_name='Активно?'),
         ),
     ]
+
+# t, f, null
+# -127, 128
+
+# t - 1
+# f - 0
